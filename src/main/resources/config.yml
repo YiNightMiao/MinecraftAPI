@@ -1,5 +1,5 @@
-server_key: "inputyourkeyhere" #输入你的密钥
-host: "127.0.0.1"          # 绑定的 IP 地址
-port: 8080                 # 监听端口
-allow_remote: false        # 是否允许非 127.0.0.1 的访问
-Allow-domain: ""
+server_key: "inputyourkeyhere" # 修改成你自己的密钥
+host: "127.0.0.1"              # 监听地址
+port: 8080                     # 监听端口
+allow_remote: false            # 是否允许非本机请求
+allow_origin: "*"              # CORS 允许的来源，兼容旧版 allow-domain / Allow-domain
