@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		19B772AFCCC13968CD866EE2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3AFF949EEBD6B9287177535F /* Assets.xcassets */; };
 		1C8CDD3C26A090CF9490AE8E /* MinecraftAPIComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65C5D0CD0611D228B162AFE4 /* MinecraftAPIComplication.swift */; };
 		21BC34C061A449F79414B561 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7FC13149B0145C9F1F9609F /* Formatters.swift */; };
 		23571317D9D88BD34F05CF66 /* MinecraftAPIComplications.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CA263E1741728BF6E34B2B4D /* MinecraftAPIComplications.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -50,6 +51,7 @@
 /* Begin PBXFileReference section */
 		08B730E19FEA87557D8D935E /* MinecraftAPIWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MinecraftAPIWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3754287FB6301043F2B155E7 /* ServerOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerOverview.swift; sourceTree = "<group>"; };
+		3AFF949EEBD6B9287177535F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		435B566BAD150ED13FE9809A /* MinecraftAPIWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinecraftAPIWatchApp.swift; sourceTree = "<group>"; };
 		4C4E80158D4C225BA2C8CD81 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4DB72C2AB321956C0789EE3A /* ComplicationInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = ComplicationInfo.plist; sourceTree = "<group>"; };
@@ -133,6 +135,7 @@
 		DB5C3F0ED99B1847972AD9C3 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				3AFF949EEBD6B9287177535F /* Assets.xcassets */,
 				4C4E80158D4C225BA2C8CD81 /* Info.plist */,
 				435B566BAD150ED13FE9809A /* MinecraftAPIWatchApp.swift */,
 			);
@@ -188,6 +191,7 @@
 			buildConfigurationList = 637191D5FBA4795F6E707321 /* Build configuration list for PBXNativeTarget "MinecraftAPIWatch" */;
 			buildPhases = (
 				70E1347BA1D65E60303B0C96 /* Sources */,
+				97602C80B79B97F6D1B66505 /* Resources */,
 				4A90B7611EC9FA77E8869B5A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -238,6 +242,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		97602C80B79B97F6D1B66505 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19B772AFCCC13968CD866EE2 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		70E1347BA1D65E60303B0C96 /* Sources */ = {
