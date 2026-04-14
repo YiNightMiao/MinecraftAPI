@@ -1,0 +1,79 @@
+name: MinecraftAPIWatch
+options:
+  createIntermediateGroups: true
+
+targets:
+  MinecraftAPIWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "11.0"
+    sources:
+      - path: Sources/App
+      - path: Sources/Models
+      - path: Sources/Networking
+      - path: Sources/Shared
+      - path: Sources/Store
+      - path: Sources/Support
+      - path: Sources/Views
+    dependencies:
+      - target: MinecraftAPIComplications
+        embed: true
+    info:
+      path: Sources/App/Info.plist
+      properties:
+        CFBundleDisplayName: MinecraftAPI
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKWatchOnly: true
+        WKApplication: true
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_BUNDLE_IDENTIFIER: me.yinight.minecraftapi.watch
+        PRODUCT_NAME: MinecraftAPIWatch
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 2
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: MinecraftAPIWatch.entitlements
+        SWIFT_VERSION: "5.0"
+
+  MinecraftAPIComplications:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "11.0"
+    sources:
+      - path: Sources/Complication
+      - path: Sources/Models
+      - path: Sources/Networking
+      - path: Sources/Shared
+      - path: Sources/Support
+    info:
+      path: Sources/Complication/ComplicationInfo.plist
+      properties:
+        CFBundleDisplayName: MinecraftAPI
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: me.yinight.minecraftapi.watch.complications
+        PRODUCT_NAME: MinecraftAPIComplications
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 2
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: MinecraftAPIComplications.entitlements
+        SWIFT_VERSION: "5.0"
+
+schemes:
+  MinecraftAPIWatch:
+    build:
+      targets:
+        MinecraftAPIWatch: all
+    run:
+      config: Debug
+      executable: MinecraftAPIWatch

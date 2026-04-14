@@ -17,3 +17,6 @@ target/
 *.ipr
 *.iws
 out/
+DerivedData/
+*.xcuserstate
+xcuserdata/

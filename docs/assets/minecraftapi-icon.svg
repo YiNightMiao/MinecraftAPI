@@ -1,0 +1,66 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <rect x="72" y="72" width="880" height="880" rx="192" fill="url(#panel)" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+
+  <g filter="url(#shadow)">
+    <path d="M250 308L512 220L774 308L512 397L250 308Z" fill="url(#grassTop)"/>
+    <path d="M250 308V579L512 681V397L250 308Z" fill="url(#dirtLeft)"/>
+    <path d="M774 308V579L512 681V397L774 308Z" fill="url(#dirtRight)"/>
+    <path d="M293 341L512 268L731 341L512 414L293 341Z" fill="#77C55F" opacity="0.75"/>
+  </g>
+
+  <g filter="url(#shadowSoft)">
+    <rect x="354" y="420" width="316" height="254" rx="40" fill="#11283A" stroke="#4DE4FF" stroke-width="10"/>
+    <rect x="392" y="462" width="240" height="48" rx="18" fill="#17364D"/>
+    <rect x="392" y="542" width="240" height="48" rx="18" fill="#17364D"/>
+    <circle cx="428" cy="486" r="12" fill="#57F287"/>
+    <circle cx="428" cy="566" r="12" fill="#FFB546"/>
+    <rect x="462" y="475" width="134" height="10" rx="5" fill="#9FD8E5" opacity="0.9"/>
+    <rect x="462" y="555" width="106" height="10" rx="5" fill="#9FD8E5" opacity="0.9"/>
+  </g>
+
+  <g filter="url(#glow)">
+    <path d="M221 744C277 700 319 681 372 681C443 681 471 732 525 732C568 732 590 703 622 671C652 641 688 618 750 618" stroke="#4DE4FF" stroke-width="32" stroke-linecap="round"/>
+    <path d="M716 592L792 618L742 680" stroke="#4DE4FF" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <circle cx="804" cy="232" r="58" fill="#FF8C42"/>
+  <path d="M804 190C790 190 778 202 778 216C778 227 785 237 795 241V273H813V241C823 237 830 227 830 216C830 202 818 190 804 190Z" fill="#FFF7EF"/>
+  <rect x="795" y="274" width="18" height="70" rx="9" fill="#FFF7EF"/>
+
+  <defs>
+    <linearGradient id="bg" x1="130" y1="88" x2="898" y2="930" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#081821"/>
+      <stop offset="1" stop-color="#112C39"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="160" y1="120" x2="920" y2="930" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#133445"/>
+      <stop offset="1" stop-color="#0A1E2A"/>
+    </linearGradient>
+    <linearGradient id="grassTop" x1="282" y1="245" x2="736" y2="382" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B4F47A"/>
+      <stop offset="1" stop-color="#4BAE47"/>
+    </linearGradient>
+    <linearGradient id="dirtLeft" x1="290" y1="358" x2="530" y2="652" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8D5427"/>
+      <stop offset="1" stop-color="#5C3417"/>
+    </linearGradient>
+    <linearGradient id="dirtRight" x1="533" y1="362" x2="746" y2="654" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A96A34"/>
+      <stop offset="1" stop-color="#6A3E1C"/>
+    </linearGradient>
+    <filter id="shadow" x="206" y="192" width="612" height="549" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="shadowSoft" x="320" y="394" width="384" height="322" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#031017" flood-opacity="0.42"/>
+    </filter>
+    <filter id="glow" x="181" y="570" width="651" height="214" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>
