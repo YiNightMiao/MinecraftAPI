@@ -1,0 +1,515 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1C8CDD3C26A090CF9490AE8E /* MinecraftAPIComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65C5D0CD0611D228B162AFE4 /* MinecraftAPIComplication.swift */; };
+		21BC34C061A449F79414B561 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7FC13149B0145C9F1F9609F /* Formatters.swift */; };
+		23571317D9D88BD34F05CF66 /* MinecraftAPIComplications.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CA263E1741728BF6E34B2B4D /* MinecraftAPIComplications.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		27CD6D10C18D3AEF2A25CDBC /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7FC13149B0145C9F1F9609F /* Formatters.swift */; };
+		44DD417976E132BA79B6C35B /* MinecraftAPIWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435B566BAD150ED13FE9809A /* MinecraftAPIWatchApp.swift */; };
+		4DE9D5AF9419E91B4A650EE4 /* MinecraftAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5206204DB9B0DD0D2C008B7B /* MinecraftAPIClient.swift */; };
+		641166A3AF3CDEE2216BF162 /* MinecraftAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5206204DB9B0DD0D2C008B7B /* MinecraftAPIClient.swift */; };
+		69BA9A36441CD06C16DB7D9F /* DashboardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 706B423400C8BDA8CC9F11B2 /* DashboardStore.swift */; };
+		6D6B2113A70A39B63CF284D0 /* MinecraftAPIComplicationBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDC2A52956687D6D2299BF87 /* MinecraftAPIComplicationBundle.swift */; };
+		75B388A3FF2FF63B52363EFB /* WatchSharedStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ABF4BC2B11F20D2E0495B96 /* WatchSharedStorage.swift */; };
+		79C8CE024B33E73A5DAB128E /* ServerOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3754287FB6301043F2B155E7 /* ServerOverview.swift */; };
+		809D058F4C55817256BAF537 /* WatchSharedStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ABF4BC2B11F20D2E0495B96 /* WatchSharedStorage.swift */; };
+		9B3341AB1517FCCF5C168212 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1376045C9FD90FD10B0277E /* RootTabView.swift */; };
+		E3426C4D485760F07EEC302C /* ServerOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3754287FB6301043F2B155E7 /* ServerOverview.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		333969DE8CCCB3BF7062E8C8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 52762B31AAC38F7619DC30B2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2FEB6FD80647AEC8DEF608F9;
+			remoteInfo = MinecraftAPIComplications;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4A90B7611EC9FA77E8869B5A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				23571317D9D88BD34F05CF66 /* MinecraftAPIComplications.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		08B730E19FEA87557D8D935E /* MinecraftAPIWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MinecraftAPIWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3754287FB6301043F2B155E7 /* ServerOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerOverview.swift; sourceTree = "<group>"; };
+		435B566BAD150ED13FE9809A /* MinecraftAPIWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinecraftAPIWatchApp.swift; sourceTree = "<group>"; };
+		4C4E80158D4C225BA2C8CD81 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4DB72C2AB321956C0789EE3A /* ComplicationInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = ComplicationInfo.plist; sourceTree = "<group>"; };
+		5206204DB9B0DD0D2C008B7B /* MinecraftAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinecraftAPIClient.swift; sourceTree = "<group>"; };
+		65C5D0CD0611D228B162AFE4 /* MinecraftAPIComplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinecraftAPIComplication.swift; sourceTree = "<group>"; };
+		706B423400C8BDA8CC9F11B2 /* DashboardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardStore.swift; sourceTree = "<group>"; };
+		9ABF4BC2B11F20D2E0495B96 /* WatchSharedStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSharedStorage.swift; sourceTree = "<group>"; };
+		CA263E1741728BF6E34B2B4D /* MinecraftAPIComplications.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MinecraftAPIComplications.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DDC2A52956687D6D2299BF87 /* MinecraftAPIComplicationBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinecraftAPIComplicationBundle.swift; sourceTree = "<group>"; };
+		E1376045C9FD90FD10B0277E /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		E7FC13149B0145C9F1F9609F /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0FAF1FD11DDD9B564E456357 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				706B423400C8BDA8CC9F11B2 /* DashboardStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		13D0DC1D45C85B391F2DD3AD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CA263E1741728BF6E34B2B4D /* MinecraftAPIComplications.appex */,
+				08B730E19FEA87557D8D935E /* MinecraftAPIWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1E3CC055D99104D9F98CD2F0 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				3754287FB6301043F2B155E7 /* ServerOverview.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		26AC29886CBBE2179E1987E2 /* Complication */ = {
+			isa = PBXGroup;
+			children = (
+				4DB72C2AB321956C0789EE3A /* ComplicationInfo.plist */,
+				65C5D0CD0611D228B162AFE4 /* MinecraftAPIComplication.swift */,
+				DDC2A52956687D6D2299BF87 /* MinecraftAPIComplicationBundle.swift */,
+			);
+			path = Complication;
+			sourceTree = "<group>";
+		};
+		60EA7AE4D13A41EEE396935D /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				DB5C3F0ED99B1847972AD9C3 /* App */,
+				26AC29886CBBE2179E1987E2 /* Complication */,
+				1E3CC055D99104D9F98CD2F0 /* Models */,
+				F50D1FF77449057845CCCB89 /* Networking */,
+				DFA14B4956AF9E86A81D58A9 /* Shared */,
+				0FAF1FD11DDD9B564E456357 /* Store */,
+				D4BB3148DFD98968405F2A06 /* Support */,
+				796EA24227A2EAF8E8DCC32E /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		796EA24227A2EAF8E8DCC32E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E1376045C9FD90FD10B0277E /* RootTabView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		D4BB3148DFD98968405F2A06 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				E7FC13149B0145C9F1F9609F /* Formatters.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		DB5C3F0ED99B1847972AD9C3 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4C4E80158D4C225BA2C8CD81 /* Info.plist */,
+				435B566BAD150ED13FE9809A /* MinecraftAPIWatchApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DE1A577444F7E0914F0C0107 = {
+			isa = PBXGroup;
+			children = (
+				60EA7AE4D13A41EEE396935D /* Sources */,
+				13D0DC1D45C85B391F2DD3AD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DFA14B4956AF9E86A81D58A9 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				9ABF4BC2B11F20D2E0495B96 /* WatchSharedStorage.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F50D1FF77449057845CCCB89 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				5206204DB9B0DD0D2C008B7B /* MinecraftAPIClient.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2FEB6FD80647AEC8DEF608F9 /* MinecraftAPIComplications */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A18008392F89391704D14BE8 /* Build configuration list for PBXNativeTarget "MinecraftAPIComplications" */;
+			buildPhases = (
+				ADECBFFECDF681859D39ACF4 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MinecraftAPIComplications;
+			packageProductDependencies = (
+			);
+			productName = MinecraftAPIComplications;
+			productReference = CA263E1741728BF6E34B2B4D /* MinecraftAPIComplications.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		817226957C7D8C2215F85484 /* MinecraftAPIWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 637191D5FBA4795F6E707321 /* Build configuration list for PBXNativeTarget "MinecraftAPIWatch" */;
+			buildPhases = (
+				70E1347BA1D65E60303B0C96 /* Sources */,
+				4A90B7611EC9FA77E8869B5A /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DFA511B81CC836FE2092418C /* PBXTargetDependency */,
+			);
+			name = MinecraftAPIWatch;
+			packageProductDependencies = (
+			);
+			productName = MinecraftAPIWatch;
+			productReference = 08B730E19FEA87557D8D935E /* MinecraftAPIWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		52762B31AAC38F7619DC30B2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2FEB6FD80647AEC8DEF608F9 = {
+						ProvisioningStyle = Automatic;
+					};
+					817226957C7D8C2215F85484 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 9CE3B245AEC92DCA84ACDDAB /* Build configuration list for PBXProject "MinecraftAPIWatch" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DE1A577444F7E0914F0C0107;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 13D0DC1D45C85B391F2DD3AD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2FEB6FD80647AEC8DEF608F9 /* MinecraftAPIComplications */,
+				817226957C7D8C2215F85484 /* MinecraftAPIWatch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		70E1347BA1D65E60303B0C96 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				69BA9A36441CD06C16DB7D9F /* DashboardStore.swift in Sources */,
+				27CD6D10C18D3AEF2A25CDBC /* Formatters.swift in Sources */,
+				641166A3AF3CDEE2216BF162 /* MinecraftAPIClient.swift in Sources */,
+				44DD417976E132BA79B6C35B /* MinecraftAPIWatchApp.swift in Sources */,
+				9B3341AB1517FCCF5C168212 /* RootTabView.swift in Sources */,
+				79C8CE024B33E73A5DAB128E /* ServerOverview.swift in Sources */,
+				75B388A3FF2FF63B52363EFB /* WatchSharedStorage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ADECBFFECDF681859D39ACF4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21BC34C061A449F79414B561 /* Formatters.swift in Sources */,
+				4DE9D5AF9419E91B4A650EE4 /* MinecraftAPIClient.swift in Sources */,
+				1C8CDD3C26A090CF9490AE8E /* MinecraftAPIComplication.swift in Sources */,
+				6D6B2113A70A39B63CF284D0 /* MinecraftAPIComplicationBundle.swift in Sources */,
+				E3426C4D485760F07EEC302C /* ServerOverview.swift in Sources */,
+				809D058F4C55817256BAF537 /* WatchSharedStorage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DFA511B81CC836FE2092418C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2FEB6FD80647AEC8DEF608F9 /* MinecraftAPIComplications */;
+			targetProxy = 333969DE8CCCB3BF7062E8C8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		103E492575D98A6EF3859CC7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MinecraftAPIWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				INFOPLIST_FILE = Sources/App/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = me.yinight.minecraftapi.watch;
+				PRODUCT_NAME = MinecraftAPIWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		15485227BD50293A8C288BFF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		2B0B07F6A40EC552BBD42C05 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MinecraftAPIWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				INFOPLIST_FILE = Sources/App/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = me.yinight.minecraftapi.watch;
+				PRODUCT_NAME = MinecraftAPIWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		45CBAA838684912DCA464C02 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		516E51FE8BBE5F2FA994761D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MinecraftAPIComplications.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				INFOPLIST_FILE = Sources/Complication/ComplicationInfo.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = me.yinight.minecraftapi.watch.complications;
+				PRODUCT_NAME = MinecraftAPIComplications;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		BB1FBFB10B2CCC2C5F326E55 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MinecraftAPIComplications.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				INFOPLIST_FILE = Sources/Complication/ComplicationInfo.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = me.yinight.minecraftapi.watch.complications;
+				PRODUCT_NAME = MinecraftAPIComplications;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		637191D5FBA4795F6E707321 /* Build configuration list for PBXNativeTarget "MinecraftAPIWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B0B07F6A40EC552BBD42C05 /* Debug */,
+				103E492575D98A6EF3859CC7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9CE3B245AEC92DCA84ACDDAB /* Build configuration list for PBXProject "MinecraftAPIWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				45CBAA838684912DCA464C02 /* Debug */,
+				15485227BD50293A8C288BFF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A18008392F89391704D14BE8 /* Build configuration list for PBXNativeTarget "MinecraftAPIComplications" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				516E51FE8BBE5F2FA994761D /* Debug */,
+				BB1FBFB10B2CCC2C5F326E55 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 52762B31AAC38F7619DC30B2 /* Project object */;
+}

@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinecraftAPI Dashboard</title>
+    <style>
+        :root {
+            --bg: #07131b;
+            --bg-soft: rgba(8, 19, 27, 0.78);
+            --panel: rgba(13, 27, 36, 0.78);
+            --panel-strong: rgba(9, 21, 29, 0.92);
+            --line: rgba(148, 163, 184, 0.18);
+            --text: #eef6ff;
+            --muted: #8fa6b7;
+            --accent: #2dd4bf;
+            --accent-strong: #14b8a6;
+            --amber: #f59e0b;
+            --danger: #fb7185;
+            --ok: #86efac;
+            --shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            --radius: 24px;
+            --radius-sm: 16px;
+            --font-main: "Avenir Next", "Segoe UI Variable", "PingFang SC", "Hiragino Sans GB", sans-serif;
+            --font-display: "DIN Alternate", "Avenir Next Condensed", "Franklin Gothic Medium", "PingFang SC", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100%;
+            background:
+                    radial-gradient(circle at top left, rgba(45, 212, 191, 0.16), transparent 28%),
+                    radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 24%),
+                    linear-gradient(180deg, #061018 0%, #091722 48%, #07131b 100%);
+            color: var(--text);
+            font-family: var(--font-main);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.95));
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        .app {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 32px 0 56px;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: calc(var(--radius) + 4px);
+            background: linear-gradient(135deg, rgba(9, 21, 29, 0.92), rgba(16, 32, 43, 0.85));
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(22px);
+            animation: rise 720ms ease both;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: clamp(36px, 7vw, 56px);
+            line-height: 0.95;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-copy {
+            max-width: 760px;
+        }
+
+        .hero-copy p:last-child {
+            margin: 16px 0 0;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 680px;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 16px;
+            min-width: 220px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            font-weight: 600;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--amber);
+            box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.12);
+        }
+
+        .pill.ok .dot {
+            background: var(--ok);
+            box-shadow: 0 0 0 6px rgba(134, 239, 172, 0.14);
+        }
+
+        .pill.error .dot {
+            background: var(--danger);
+            box-shadow: 0 0 0 6px rgba(251, 113, 133, 0.14);
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        button {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 18px;
+            cursor: pointer;
+            transition: transform 180ms ease, opacity 180ms ease, background 180ms ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            cursor: wait;
+            opacity: 0.55;
+            transform: none;
+        }
+
+        .primary {
+            color: #041117;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), #7dd3fc);
+        }
+
+        .secondary {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .ghost {
+            color: var(--text);
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .card,
+        .panel {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--panel);
+            backdrop-filter: blur(18px);
+            box-shadow: var(--shadow);
+        }
+
+        .card {
+            padding: 20px 22px;
+            animation: rise 720ms ease both;
+        }
+
+        .card::after,
+        .panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 40%);
+        }
+
+        .card-label {
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .card-value {
+            margin-top: 10px;
+            font-family: var(--font-display);
+            font-size: clamp(28px, 5vw, 40px);
+            line-height: 1;
+        }
+
+        .card-meta {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .panel {
+            padding: 24px;
+            animation: rise 840ms ease both;
+        }
+
+        .span-4 {
+            grid-column: span 4;
+        }
+
+        .span-5 {
+            grid-column: span 5;
+        }
+
+        .span-7 {
+            grid-column: span 7;
+        }
+
+        .span-8 {
+            grid-column: span 8;
+        }
+
+        .span-12 {
+            grid-column: span 12;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 24px;
+            font-family: var(--font-display);
+            letter-spacing: 0.03em;
+        }
+
+        .panel-header p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .stack {
+            display: grid;
+            gap: 14px;
+        }
+
+        .auth-box {
+            display: grid;
+            gap: 14px;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            background: var(--panel-strong);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        label {
+            display: grid;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 16px;
+            background: rgba(4, 14, 21, 0.88);
+            color: var(--text);
+            padding: 14px 16px;
+            outline: none;
+            transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: rgba(45, 212, 191, 0.66);
+            box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.12);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .info-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            color: var(--muted);
+        }
+
+        .info-row strong {
+            color: var(--text);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .metrics {
+            display: grid;
+            gap: 16px;
+        }
+
+        .metric {
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            background: var(--panel-strong);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .metric-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 18px;
+            margin-bottom: 12px;
+        }
+
+        .metric-top strong {
+            font-size: 20px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+
+        .progress > span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--accent-strong), #7dd3fc);
+            transition: width 320ms ease;
+        }
+
+        .progress.warn > span {
+            background: linear-gradient(90deg, var(--amber), #f97316);
+        }
+
+        .progress.danger > span {
+            background: linear-gradient(90deg, #fb7185, #ef4444);
+        }
+
+        .players-list,
+        .command-log {
+            display: grid;
+            gap: 10px;
+        }
+
+        .player-item,
+        .log-item {
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: var(--panel-strong);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .player-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .mono {
+            font-family: "SFMono-Regular", "JetBrains Mono", "Cascadia Code", monospace;
+        }
+
+        .command-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 16px;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .quick-actions button {
+            padding: 10px 14px;
+            border-radius: 999px;
+        }
+
+        .hint {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .status-note {
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(45, 212, 191, 0.08);
+            border: 1px solid rgba(45, 212, 191, 0.18);
+            color: #ccfbf1;
+            line-height: 1.6;
+        }
+
+        .status-note.error {
+            background: rgba(251, 113, 133, 0.08);
+            border-color: rgba(251, 113, 133, 0.16);
+            color: #ffe4e6;
+        }
+
+        .footer {
+            margin-top: 18px;
+            color: var(--muted);
+            text-align: right;
+            font-size: 13px;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .span-4,
+            .span-5,
+            .span-7,
+            .span-8 {
+                grid-column: span 12;
+            }
+
+            .command-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .app {
+                width: min(100% - 20px, 1000px);
+                padding-top: 20px;
+            }
+
+            .hero {
+                padding: 22px;
+                flex-direction: column;
+            }
+
+            .hero-meta {
+                width: 100%;
+                align-items: stretch;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .panel,
+            .card {
+                padding: 18px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .info-row strong {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="app">
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">MinecraftAPI Dashboard</p>
+            <h1>服务器控制台面板</h1>
+            <p>在浏览器里查看 Paper 服务器状态、在线玩家、性能指标，并把控制台命令直接下发到当前实例。</p>
+        </div>
+        <div class="hero-meta">
+            <div class="pill" id="connection-pill">
+                <span class="dot"></span>
+                <span id="connection-label">等待连接</span>
+            </div>
+            <div class="button-row">
+                <button class="ghost" id="refresh-button" type="button">立即刷新</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <article class="card">
+            <div class="card-label">TPS</div>
+            <div class="card-value" id="stat-tps">--</div>
+            <div class="card-meta" id="stat-tps-meta">等待服务器状态</div>
+        </article>
+        <article class="card">
+            <div class="card-label">在线玩家</div>
+            <div class="card-value" id="stat-players">--</div>
+            <div class="card-meta" id="stat-players-meta">尚未加载玩家列表</div>
+        </article>
+        <article class="card">
+            <div class="card-label">内存占用</div>
+            <div class="card-value" id="stat-memory">--</div>
+            <div class="card-meta" id="stat-memory-meta">等待性能快照</div>
+        </article>
+        <article class="card">
+            <div class="card-label">CPU 负载</div>
+            <div class="card-value" id="stat-cpu">--</div>
+            <div class="card-meta" id="stat-cpu-meta">等待系统数据</div>
+        </article>
+    </section>
+
+    <section class="grid">
+        <article class="panel span-4">
+            <div class="panel-header">
+                <div>
+                    <h2>接入配置</h2>
+                    <p>输入 `server_key` 后，页面会用同源 API 拉取状态并执行命令。</p>
+                </div>
+            </div>
+            <div class="stack">
+                <div class="auth-box">
+                    <label>
+                        API Key
+                        <input id="api-key-input" type="password" placeholder="输入 config.yml 里的 server_key">
+                    </label>
+                    <div class="button-row">
+                        <button class="primary" id="save-key-button" type="button">保存并连接</button>
+                        <button class="secondary" id="clear-key-button" type="button">清除</button>
+                    </div>
+                    <div class="status-note" id="auth-status">还没有保存 API Key。</div>
+                </div>
+
+                <div class="info-list">
+                    <div class="info-row">
+                        <span>当前地址</span>
+                        <strong class="mono" id="info-origin">--</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>监听地址</span>
+                        <strong class="mono" id="info-listen">--</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>远程访问</span>
+                        <strong id="info-remote">--</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>CORS</span>
+                        <strong class="mono" id="info-origin-rule">--</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>服务器版本</span>
+                        <strong id="info-version">--</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>MOTD</span>
+                        <strong id="info-motd">--</strong>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="panel span-8">
+            <div class="panel-header">
+                <div>
+                    <h2>性能与运行态</h2>
+                    <p>自动轮询当前 Paper 实例，展示 TPS、Tick 耗时、JVM 内存、CPU 与运行时长。</p>
+                </div>
+                <div class="muted" id="last-updated">尚未获取到快照</div>
+            </div>
+            <div class="metrics">
+                <div class="metric">
+                    <div class="metric-top">
+                        <span>TPS</span>
+                        <strong id="metric-tps">--</strong>
+                    </div>
+                    <div class="progress" id="metric-tps-progress"><span style="width: 0"></span></div>
+                    <div class="hint" id="metric-tps-hint">TPS 越接近 20 越稳定。</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-top">
+                        <span>平均 Tick</span>
+                        <strong id="metric-tick">--</strong>
+                    </div>
+                    <div class="progress" id="metric-tick-progress"><span style="width: 0"></span></div>
+                    <div class="hint">50ms 以内通常可以保持满 TPS。</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-top">
+                        <span>JVM 内存</span>
+                        <strong id="metric-memory">--</strong>
+                    </div>
+                    <div class="progress" id="metric-memory-progress"><span style="width: 0"></span></div>
+                    <div class="hint" id="metric-memory-hint">等待内存数据</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-top">
+                        <span>CPU 负载</span>
+                        <strong id="metric-cpu">--</strong>
+                    </div>
+                    <div class="progress" id="metric-cpu-progress"><span style="width: 0"></span></div>
+                    <div class="hint" id="metric-runtime-hint">等待运行态数据</div>
+                </div>
+            </div>
+        </article>
+
+        <article class="panel span-4">
+            <div class="panel-header">
+                <div>
+                    <h2>在线玩家</h2>
+                    <p>实时读取在线名单，适合快速确认值守状态。</p>
+                </div>
+            </div>
+            <div class="players-list" id="players-list">
+                <div class="player-item muted">暂无数据</div>
+            </div>
+        </article>
+
+        <article class="panel span-8">
+            <div class="panel-header">
+                <div>
+                    <h2>命令中心</h2>
+                    <p>命令会以服务器控制台身份执行。支持手动输入，也可以点快捷操作。</p>
+                </div>
+            </div>
+
+            <div class="command-grid">
+                <div class="stack">
+                    <form id="command-form" class="stack">
+                        <label>
+                            控制台命令
+                            <textarea id="command-input" placeholder="例如：say Server status check&#10;支持 Ctrl/Cmd + Enter 直接发送"></textarea>
+                        </label>
+                        <div class="button-row">
+                            <button class="primary" id="run-command-button" type="submit">执行命令</button>
+                            <button class="secondary" id="fill-status-button" type="button">填入状态广播</button>
+                        </div>
+                    </form>
+
+                    <div>
+                        <div class="muted">快捷命令</div>
+                        <div class="quick-actions">
+                            <button class="ghost quick-command" type="button" data-command="list">list</button>
+                            <button class="ghost quick-command" type="button" data-command="tps">tps</button>
+                            <button class="ghost quick-command" type="button" data-command="weather clear">weather clear</button>
+                            <button class="ghost quick-command" type="button" data-command="time set day">time set day</button>
+                            <button class="ghost quick-command" type="button" data-command="save-all">save-all</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stack">
+                    <div class="status-note" id="command-status">还没有执行过命令。</div>
+                    <div class="command-log" id="command-log">
+                        <div class="log-item muted">最近结果会显示在这里。</div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <div class="footer" id="footer-note">轮询间隔：5 秒</div>
+</main>
+
+<script>
+    const STORAGE_KEY = "minecraftapi.dashboard.key";
+    const POLL_INTERVAL = 5000;
+
+    const state = {
+        apiKey: localStorage.getItem(STORAGE_KEY) || "",
+        commandHistory: [],
+        poller: null
+    };
+
+    const elements = {};
+
+    document.addEventListener("DOMContentLoaded", () => {
+        bindElements();
+        bindEvents();
+        hydrateInitialState();
+        startPolling();
+    });
+
+    function bindElements() {
+        const ids = [
+            "connection-pill",
+            "connection-label",
+            "refresh-button",
+            "stat-tps",
+            "stat-tps-meta",
+            "stat-players",
+            "stat-players-meta",
+            "stat-memory",
+            "stat-memory-meta",
+            "stat-cpu",
+            "stat-cpu-meta",
+            "api-key-input",
+            "save-key-button",
+            "clear-key-button",
+            "auth-status",
+            "info-origin",
+            "info-listen",
+            "info-remote",
+            "info-origin-rule",
+            "info-version",
+            "info-motd",
+            "last-updated",
+            "metric-tps",
+            "metric-tps-progress",
+            "metric-tps-hint",
+            "metric-tick",
+            "metric-tick-progress",
+            "metric-memory",
+            "metric-memory-progress",
+            "metric-memory-hint",
+            "metric-cpu",
+            "metric-cpu-progress",
+            "metric-runtime-hint",
+            "players-list",
+            "command-form",
+            "command-input",
+            "run-command-button",
+            "fill-status-button",
+            "command-status",
+            "command-log",
+            "footer-note"
+        ];
+
+        for (const id of ids) {
+            elements[id] = document.getElementById(id);
+        }
+    }
+
+    function bindEvents() {
+        elements["save-key-button"].addEventListener("click", handleSaveKey);
+        elements["clear-key-button"].addEventListener("click", handleClearKey);
+        elements["refresh-button"].addEventListener("click", () => {
+            refreshOverview(true);
+        });
+        elements["command-form"].addEventListener("submit", submitCommand);
+        elements["fill-status-button"].addEventListener("click", () => {
+            elements["command-input"].value = "say [Dashboard] Server status check complete.";
+            elements["command-input"].focus();
+        });
+        elements["command-input"].addEventListener("keydown", (event) => {
+            if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+                event.preventDefault();
+                submitCommand(event);
+            }
+        });
+
+        document.querySelectorAll(".quick-command").forEach((button) => {
+            button.addEventListener("click", () => {
+                elements["command-input"].value = button.dataset.command || "";
+                submitCommand();
+            });
+        });
+    }
+
+    function hydrateInitialState() {
+        elements["api-key-input"].value = state.apiKey;
+        elements["info-origin"].textContent = window.location.origin;
+        elements["footer-note"].textContent = "轮询间隔：5 秒";
+
+        if (state.apiKey) {
+            setAuthStatus("已加载本地保存的 API Key，准备连接。", false);
+            refreshOverview();
+        } else {
+            setConnectionState("等待 API Key", "waiting");
+            setAuthStatus("输入 config.yml 中的 server_key 后即可连接。", false);
+        }
+    }
+
+    function startPolling() {
+        clearInterval(state.poller);
+        state.poller = setInterval(() => {
+            if (state.apiKey) {
+                refreshOverview();
+            }
+        }, POLL_INTERVAL);
+    }
+
+    async function refreshOverview(manual = false) {
+        if (!state.apiKey) {
+            setConnectionState("等待 API Key", "waiting");
+            if (manual) {
+                setAuthStatus("还没有填写 API Key，无法刷新。", true);
+            }
+            return;
+        }
+
+        setRefreshBusy(true);
+
+        try {
+            const response = await fetch("/api/overview", {
+                method: "GET",
+                headers: authHeaders()
+            });
+            const payload = await safeJson(response);
+            if (!response.ok) {
+                throw new Error(normalizeError(payload.error));
+            }
+
+            renderOverview(payload);
+            setConnectionState("实时连接中", "ok");
+            setAuthStatus("API Key 验证通过，状态已同步。", false);
+        } catch (error) {
+            setConnectionState("连接失败", "error");
+            setAuthStatus(error.message || "状态请求失败。", true);
+        } finally {
+            setRefreshBusy(false);
+        }
+    }
+
+    async function submitCommand(event) {
+        if (event) {
+            event.preventDefault();
+        }
+
+        const command = elements["command-input"].value.trim();
+        if (!command) {
+            setCommandStatus("请输入要执行的控制台命令。", true);
+            return;
+        }
+
+        if (!state.apiKey) {
+            setCommandStatus("请先填写 API Key。", true);
+            return;
+        }
+
+        elements["run-command-button"].disabled = true;
+
+        try {
+            const response = await fetch("/api/command", {
+                method: "POST",
+                headers: {
+                    ...authHeaders(),
+                    "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+                },
+                body: new URLSearchParams({ message: command }).toString()
+            });
+            const payload = await safeJson(response);
+            if (!response.ok) {
+                throw new Error(normalizeError(payload.error));
+            }
+
+            pushHistory({
+                command: payload.command,
+                message: payload.message,
+                success: Boolean(payload.success),
+                executedAt: payload.executedAt
+            });
+
+            setCommandStatus(payload.message, !payload.success);
+            elements["command-input"].value = "";
+            refreshOverview();
+        } catch (error) {
+            setCommandStatus(error.message || "命令执行失败。", true);
+        } finally {
+            elements["run-command-button"].disabled = false;
+        }
+    }
+
+    function authHeaders() {
+        return {
+            "Authorization": "Bearer " + state.apiKey
+        };
+    }
+
+    function handleSaveKey() {
+        const nextKey = elements["api-key-input"].value.trim();
+        if (!nextKey) {
+            setAuthStatus("API Key 不能为空。", true);
+            return;
+        }
+
+        state.apiKey = nextKey;
+        localStorage.setItem(STORAGE_KEY, nextKey);
+        setAuthStatus("API Key 已保存，正在验证。", false);
+        refreshOverview(true);
+    }
+
+    function handleClearKey() {
+        state.apiKey = "";
+        state.commandHistory = [];
+        localStorage.removeItem(STORAGE_KEY);
+        elements["api-key-input"].value = "";
+        renderCommandHistory();
+        clearOverview();
+        setConnectionState("等待 API Key", "waiting");
+        setAuthStatus("本地保存的 API Key 已清除。", false);
+        setCommandStatus("还没有执行过命令。", false);
+    }
+
+    function renderOverview(payload) {
+        const tps = Number(payload.performance.tps || 0);
+        const tickMs = Number(payload.performance.averageTickMs || 0);
+        const memoryUsed = Number(payload.performance.memoryUsedBytes || 0);
+        const memoryMax = Number(payload.performance.memoryMaxBytes || 0);
+        const memoryPercent = clamp(Number(payload.performance.memoryUsagePercent || 0), 0, 100);
+        const cpuPercent = payload.performance.cpuLoadPercent == null
+            ? null
+            : clamp(Number(payload.performance.cpuLoadPercent), 0, 100);
+        const onlinePlayers = Array.isArray(payload.players.names) ? payload.players.names : [];
+        const capturedAt = Number(payload.capturedAt || Date.now());
+
+        elements["stat-tps"].textContent = tps.toFixed(2);
+        elements["stat-tps-meta"].textContent = tps >= 19.5 ? "服务器运行稳定" : "需要留意 Tick 波动";
+        elements["stat-players"].textContent = payload.players.online + " / " + payload.players.max;
+        elements["stat-players-meta"].textContent = onlinePlayers.length
+            ? "在线: " + onlinePlayers.slice(0, 3).join("、") + (onlinePlayers.length > 3 ? "..." : "")
+            : "当前没有玩家在线";
+        elements["stat-memory"].textContent = formatBytes(memoryUsed);
+        elements["stat-memory-meta"].textContent = "占用 " + memoryPercent.toFixed(1) + "% / 上限 " + formatBytes(memoryMax);
+        elements["stat-cpu"].textContent = cpuPercent == null ? "N/A" : cpuPercent.toFixed(1) + "%";
+        elements["stat-cpu-meta"].textContent = cpuPercent == null ? "当前 JVM 无法提供 CPU 负载" : "系统 CPU 实时快照";
+
+        elements["info-listen"].textContent = payload.http.listenAddress || "--";
+        elements["info-remote"].textContent = payload.http.allowRemote ? "允许远程访问" : "仅本机访问";
+        elements["info-origin-rule"].textContent = payload.http.allowOrigin || "--";
+        elements["info-version"].textContent = payload.server.name + " / " + payload.server.bukkitVersion;
+        elements["info-motd"].textContent = payload.server.motd || "未设置";
+
+        elements["last-updated"].textContent = "最后更新: " + formatTime(capturedAt);
+        elements["metric-tps"].textContent = tps.toFixed(2) + " / 20";
+        updateProgress(elements["metric-tps-progress"], clamp((tps / 20) * 100, 0, 100), tps >= 18 ? "ok" : tps >= 15 ? "warn" : "danger");
+        elements["metric-tps-hint"].textContent = tps >= 19.5 ? "当前接近满 TPS。" : "TPS 偏低时，建议排查插件、红石或区块负载。";
+
+        elements["metric-tick"].textContent = tickMs.toFixed(2) + " ms";
+        updateProgress(elements["metric-tick-progress"], clamp((tickMs / 50) * 100, 0, 100), tickMs <= 35 ? "ok" : tickMs <= 50 ? "warn" : "danger");
+
+        elements["metric-memory"].textContent = formatBytes(memoryUsed) + " / " + formatBytes(memoryMax);
+        updateProgress(elements["metric-memory-progress"], memoryPercent, memoryPercent < 70 ? "ok" : memoryPercent < 85 ? "warn" : "danger");
+        elements["metric-memory-hint"].textContent = "已使用 " + memoryPercent.toFixed(1) + "% 的 JVM 上限。";
+
+        elements["metric-cpu"].textContent = cpuPercent == null ? "N/A" : cpuPercent.toFixed(1) + "%";
+        updateProgress(elements["metric-cpu-progress"], cpuPercent == null ? 0 : cpuPercent, cpuPercent == null ? "ok" : cpuPercent < 70 ? "ok" : cpuPercent < 90 ? "warn" : "danger");
+        elements["metric-runtime-hint"].textContent = "运行时长 " + formatDuration(Number(payload.runtime.uptimeMillis || 0))
+            + "，在线模式 " + (payload.server.onlineMode ? "开启" : "关闭");
+
+        renderPlayers(onlinePlayers);
+    }
+
+    function clearOverview() {
+        const placeholders = {
+            "stat-tps": "--",
+            "stat-players": "--",
+            "stat-memory": "--",
+            "stat-cpu": "--",
+            "info-listen": "--",
+            "info-remote": "--",
+            "info-origin-rule": "--",
+            "info-version": "--",
+            "info-motd": "--",
+            "metric-tps": "--",
+            "metric-tick": "--",
+            "metric-memory": "--",
+            "metric-cpu": "--"
+        };
+
+        for (const [key, value] of Object.entries(placeholders)) {
+            elements[key].textContent = value;
+        }
+
+        elements["stat-tps-meta"].textContent = "等待服务器状态";
+        elements["stat-players-meta"].textContent = "尚未加载玩家列表";
+        elements["stat-memory-meta"].textContent = "等待性能快照";
+        elements["stat-cpu-meta"].textContent = "等待系统数据";
+        elements["last-updated"].textContent = "尚未获取到快照";
+        elements["metric-tps-hint"].textContent = "TPS 越接近 20 越稳定。";
+        elements["metric-memory-hint"].textContent = "等待内存数据";
+        elements["metric-runtime-hint"].textContent = "等待运行态数据";
+
+        updateProgress(elements["metric-tps-progress"], 0, "ok");
+        updateProgress(elements["metric-tick-progress"], 0, "ok");
+        updateProgress(elements["metric-memory-progress"], 0, "ok");
+        updateProgress(elements["metric-cpu-progress"], 0, "ok");
+        renderPlayers([]);
+    }
+
+    function renderPlayers(players) {
+        elements["players-list"].innerHTML = "";
+        if (!players.length) {
+            const empty = document.createElement("div");
+            empty.className = "player-item muted";
+            empty.textContent = "当前没有玩家在线";
+            elements["players-list"].appendChild(empty);
+            return;
+        }
+
+        players.forEach((name, index) => {
+            const row = document.createElement("div");
+            row.className = "player-item";
+
+            const left = document.createElement("strong");
+            left.textContent = name;
+
+            const right = document.createElement("span");
+            right.className = "muted mono";
+            right.textContent = "#" + String(index + 1).padStart(2, "0");
+
+            row.append(left, right);
+            elements["players-list"].appendChild(row);
+        });
+    }
+
+    function pushHistory(entry) {
+        state.commandHistory.unshift(entry);
+        state.commandHistory = state.commandHistory.slice(0, 6);
+        renderCommandHistory();
+    }
+
+    function renderCommandHistory() {
+        elements["command-log"].innerHTML = "";
+        if (!state.commandHistory.length) {
+            const empty = document.createElement("div");
+            empty.className = "log-item muted";
+            empty.textContent = "最近结果会显示在这里。";
+            elements["command-log"].appendChild(empty);
+            return;
+        }
+
+        state.commandHistory.forEach((entry) => {
+            const item = document.createElement("div");
+            item.className = "log-item";
+
+            const title = document.createElement("div");
+            title.className = "mono";
+            title.textContent = entry.command;
+
+            const meta = document.createElement("div");
+            meta.className = "muted";
+            meta.textContent = formatTime(entry.executedAt) + " · " + entry.message;
+
+            item.append(title, meta);
+            elements["command-log"].appendChild(item);
+        });
+    }
+
+    function setConnectionState(label, mode) {
+        elements["connection-label"].textContent = label;
+        elements["connection-pill"].className = "pill " + (mode || "waiting");
+    }
+
+    function setAuthStatus(message, isError) {
+        elements["auth-status"].textContent = message;
+        elements["auth-status"].className = "status-note" + (isError ? " error" : "");
+    }
+
+    function setCommandStatus(message, isError) {
+        elements["command-status"].textContent = message;
+        elements["command-status"].className = "status-note" + (isError ? " error" : "");
+    }
+
+    function setRefreshBusy(isBusy) {
+        elements["refresh-button"].disabled = isBusy;
+        elements["refresh-button"].textContent = isBusy ? "刷新中..." : "立即刷新";
+    }
+
+    function updateProgress(container, percent, tone) {
+        const bar = container.querySelector("span");
+        bar.style.width = clamp(percent, 0, 100).toFixed(1) + "%";
+        container.className = "progress";
+        if (tone === "warn") {
+            container.classList.add("warn");
+        } else if (tone === "danger") {
+            container.classList.add("danger");
+        }
+    }
+
+    async function safeJson(response) {
+        try {
+            return await response.json();
+        } catch (_) {
+            return {};
+        }
+    }
+
+    function normalizeError(message) {
+        if (!message) {
+            return "请求失败。";
+        }
+        if (message === "Invalid key") {
+            return "API Key 无效，请检查 config.yml 中的 server_key。";
+        }
+        if (message === "Remote access not allowed") {
+            return "当前配置不允许从这个来源访问。请确认 allow_remote 与监听地址。";
+        }
+        return message;
+    }
+
+    function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) {
+            return "0 MB";
+        }
+        const mb = bytes / 1024 / 1024;
+        if (mb < 1024) {
+            return mb.toFixed(1) + " MB";
+        }
+        return (mb / 1024).toFixed(2) + " GB";
+    }
+
+    function formatTime(timestamp) {
+        return new Intl.DateTimeFormat("zh-CN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        }).format(timestamp);
+    }
+
+    function formatDuration(milliseconds) {
+        if (!Number.isFinite(milliseconds) || milliseconds <= 0) {
+            return "0 分钟";
+        }
+        const totalSeconds = Math.floor(milliseconds / 1000);
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        if (hours > 0) {
+            return hours + " 小时 " + minutes + " 分";
+        }
+        if (minutes > 0) {
+            return minutes + " 分 " + seconds + " 秒";
+        }
+        return seconds + " 秒";
+    }
+
+    function clamp(value, min, max) {
+        return Math.min(max, Math.max(min, value));
+    }
+</script>
+</body>
+</html>

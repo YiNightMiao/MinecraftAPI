@@ -9,7 +9,15 @@ commands:
     usage: /minecraftapi [debug|reload|start|stop|check]
     permission: minecraftapi.admin
     permission-message: 你没有权限使用这个指令
+  dashboard:
+    description: 获取 MinecraftAPI Dashboard 链接
+    usage: /dashboard
+    permission: MinecraftAPI.getdashboard
+    permission-message: 你没有权限使用这个指令
 permissions:
   minecraftapi.admin:
     description: 允许管理 MinecraftAPI 插件
+    default: op
+  MinecraftAPI.getdashboard:
+    description: 允许获取 MinecraftAPI Dashboard 链接
     default: op
