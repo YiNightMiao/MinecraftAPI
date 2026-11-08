@@ -1,5 +1,32 @@
-server_key: "inputyourkeyhere" #输入你的密钥
-host: "127.0.0.1"          # 绑定的 IP 地址
-port: 8080                 # 监听端口
-allow_remote: false        # 是否允许非 127.0.0.1 的访问
-Allow-domain: ""
+# 请把密钥改成足够长的随机字符串。留空或保持默认值时，HTTP 服务不会启动。
+server_key: "inputyourkeyhere"
+
+# 只给本机反代用就保持 127.0.0.1。要对局域网或公网开放，改成 0.0.0.0 并打开 allow_remote。
+host: "127.0.0.1"
+port: 8080
+
+# false 时只接受本机（127.0.0.1 / ::1）。
+allow_remote: false
+
+# allow_remote 为 true 且这里非空时，只放行这些 IP。为空则允许所有来源 IP。
+allowed_ips: []
+
+# 浏览器跨域来源。留空等同 * 。
+Allow-domain: "*"
+
+# 请求体上限，防止超大请求占内存。
+max_body_bytes: 16384
+
+# 在主线程上等待查询或指令的最长时间（秒）。
+command_timeout_seconds: 10
+
+# 每个 IP 每分钟最多请求次数。0 表示不限制。
+rate_limit_per_minute: 120
+
+# type=plugins 会暴露插件列表。默认关闭。
+expose_plugins: false
+
+# 拒绝执行的指令，不区分大小写，按整条或前缀匹配。
+# 例如 stop 会拦住 stop 和 minecraft:stop，但不会拦住 stopper。
+# 留空表示不额外拦截。这不是沙箱，拦不住 execute 套娃。
+blocked_commands: []
